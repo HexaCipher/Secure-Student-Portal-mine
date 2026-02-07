@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Secure Student Portal - Admin Dashboard">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <title>Admin Dashboard | Secure Student Portal</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page admin-dashboard">
+    <!-- Skip to main content -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">Admin Portal</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="user-info">
+                <span class="user-icon">👤</span>
+                <div class="user-details">
+                    <span id="user-name" class="user-name">Admin</span>
+                    <span id="user-role" class="user-role admin-badge">Administrator</span>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn btn-outline-danger btn-sm">
+                Logout
+            </button>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="dashboard-nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+            <li>
+                <a href="#overview" class="nav-link active" data-tab="overview">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Overview</span>
+                </a>
+            </li>
+            <li>
+                <a href="#students" class="nav-link" data-tab="students">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">Students</span>
+                </a>
+            </li>
+            <li>
+                <a href="#notices" class="nav-link" data-tab="notices">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Notices</span>
+                </a>
+            </li>
+            <li>
+                <a href="#users" class="nav-link" data-tab="users">
+                    <span class="nav-icon">🔑</span>
+                    <span class="nav-text">User Roles</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <main id="main" class="dashboard-main">
+        <!-- Overview Tab -->
+        <section id="overview-tab" class="tab-content active" role="tabpanel">
+            <div class="content-header">
+                <h1>Dashboard Overview</h1>
+                <p>Monitor and manage student portal</p>
+            </div>
+            
+            <div id="stats-container" class="stats-grid">
+                <div class="loading-spinner"></div>
+            </div>
+            
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="AdminDashboard.showTab('students'); AdminDashboard.showAddStudentModal();">
+                        + Add Student
+                    </button>
+                    <button class="btn btn-secondary" onclick="AdminDashboard.showTab('notices'); AdminDashboard.showAddNoticeModal();">
+                        + Create Notice
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Students Tab -->
+        <section id="students-tab" class="tab-content" role="tabpanel">
+            <div class="content-header">
+                <h1>Manage Students</h1>
+                <p>Add, edit, and manage student records</p>
+            </div>
+            
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <input type="text" 
+                               id="search-students" 
+                               placeholder="Search students..."
+                               class="search-input"
+                               aria-label="Search students">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    
+                    <div class="filters">
+                        <select id="filter-department" class="filter-select" aria-label="Filter by department">
+                            <option value="">All Departments</option>
+                            <option value="cse">Computer Science</option>
+                            <option value="ece">Electronics & Comm.</option>
+                            <option value="eee">Electrical</option>
+                            <option value="mech">Mechanical</option>
+                            <option value="civil">Civil</option>
+                            <option value="it">Information Tech.</option>
+                        </select>
+                        
+                        <select id="filter-year" class="filter-select" aria-label="Filter by year">
+                            <option value="">All Years</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                        
+                        <select id="filter-semester" class="filter-select" aria-label="Filter by semester">
+                            <option value="">All Semesters</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                        
+                        <button class="btn btn-link" onclick="AdminDashboard.clearFilters()">
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="toolbar-right">
+                    <button class="btn btn-primary" onclick="AdminDashboard.showAddStudentModal()">
+                        + Add Student
+                    </button>
+                </div>
+            </div>
+            
+            <div id="students-table-container" class="table-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+        
+        <!-- Notices Tab -->
+        <section id="notices-tab" class="tab-content" role="tabpanel">
+            <div class="content-header">
+                <h1>Manage Notices</h1>
+                <p>Create and manage announcements for students</p>
+            </div>
+            
+            <div class="toolbar">
+                <div class="toolbar-right">
+                    <button class="btn btn-primary" onclick="AdminDashboard.showAddNoticeModal()">
+                        + Create Notice
+                    </button>
+                </div>
+            </div>
+            
+            <div id="notices-table-container" class="table-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+        
+        <!-- Users Tab (Role Management) -->
+        <section id="users-tab" class="tab-content" role="tabpanel">
+            <div class="content-header">
+                <h1>Manage User Roles</h1>
+                <p>Change user roles (Student/Admin)</p>
+            </div>
+            
+            <!-- Info Box -->
+            <div class="info-box">
+                <span class="info-icon">ℹ️</span>
+                <p>All new users are registered as <strong>Student</strong> by default. You can promote them to <strong>Admin</strong> role from here.</p>
+            </div>
+            
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <input type="text" 
+                               id="search-users" 
+                               placeholder="Search by email..."
+                               class="search-input"
+                               aria-label="Search users">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    
+                    <div class="filters">
+                        <select id="filter-role" class="filter-select" aria-label="Filter by role">
+                            <option value="">All Roles</option>
+                            <option value="student">Student</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="toolbar-right">
+                    <button class="btn btn-secondary" onclick="AdminDashboard.loadUsers()">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <div id="users-table-container" class="table-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 Secure Student Portal</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="modal-backdrop"></div>
+        <div class="modal-content modal-sm">
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-cancel" class="btn btn-secondary modal-cancel">Cancel</button>
+                <button id="confirm-ok" class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Student Modal -->
+    <div id="student-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Student</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <form id="student-form">
+                <input type="hidden" id="student-id">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-roll">Roll Number *</label>
+                            <input type="text" id="student-roll" required placeholder="e.g., 2024001">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-name">Full Name *</label>
+                            <input type="text" id="student-name" required placeholder="Enter full name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-email">Email *</label>
+                        <input type="email" id="student-email" required placeholder="student@example.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-department">Department *</label>
+                            <select id="student-department" required>
+                                <option value="">Select Department</option>
+                                <option value="cse">Computer Science</option>
+                                <option value="ece">Electronics & Comm.</option>
+                                <option value="eee">Electrical</option>
+                                <option value="mech">Mechanical</option>
+                                <option value="civil">Civil</option>
+                                <option value="it">Information Tech.</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-year">Year *</label>
+                            <select id="student-year" required>
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-semester">Semester *</label>
+                            <select id="student-semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-phone">Phone</label>
+                            <input type="tel" id="student-phone" placeholder="Optional">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" id="save-student-btn" class="btn btn-primary">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- View Modal -->
+    <div id="view-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="view-modal-title">Details</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="view-modal-content">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-cancel">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Marks Modal -->
+    <div id="marks-modal" class="modal modal-lg" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="marks-modal-title">Student Marks</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="marks-modal-content">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-cancel">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add/Edit Mark Modal -->
+    <div id="mark-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="mark-modal-title">Add Mark</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <form id="mark-form">
+                <input type="hidden" id="mark-id">
+                <input type="hidden" id="mark-student-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="mark-subject">Subject *</label>
+                        <input type="text" id="mark-subject" required placeholder="e.g., Mathematics">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mark-marks">Marks Obtained *</label>
+                            <input type="number" id="mark-marks" required min="0" max="100" placeholder="0-100">
+                        </div>
+                        <div class="form-group">
+                            <label for="mark-max-marks">Maximum Marks *</label>
+                            <input type="number" id="mark-max-marks" required min="1" value="100" placeholder="100">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mark-exam-type">Exam Type</label>
+                            <select id="mark-exam-type">
+                                <option value="regular">Regular</option>
+                                <option value="midterm">Midterm</option>
+                                <option value="final">Final</option>
+                                <option value="practical">Practical</option>
+                                <option value="internal">Internal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mark-semester">Semester *</label>
+                            <select id="mark-semester" required>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mark-date">Exam Date</label>
+                        <input type="date" id="mark-date">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" id="save-mark-btn" class="btn btn-primary">Save Mark</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Notice Modal -->
+    <div id="notice-modal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="notice-modal-title">Create Notice</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <form id="notice-form">
+                <input type="hidden" id="notice-id">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="notice-title">Title *</label>
+                        <input type="text" id="notice-title" required placeholder="Notice title" maxlength="200">
+                    </div>
+                    <div class="form-group">
+                        <label for="notice-description">Description *</label>
+                        <textarea id="notice-description" required rows="4" placeholder="Notice content..." maxlength="2000"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="notice-priority">Priority</label>
+                            <select id="notice-priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="notice-expires">Expires On</label>
+                            <input type="date" id="notice-expires">
+                        </div>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="notice-active" checked>
+                            <span>Active (visible to students)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" id="save-notice-btn" class="btn btn-primary">Save Notice</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

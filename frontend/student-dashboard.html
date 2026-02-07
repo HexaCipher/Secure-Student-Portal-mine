@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Secure Student Portal - Student Dashboard">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <title>Student Dashboard | Secure Student Portal</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <!-- Skip to main content -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">Student Portal</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="user-info">
+                <span class="user-icon">👤</span>
+                <div class="user-details">
+                    <span id="user-name" class="user-name">Student</span>
+                    <span id="user-role" class="user-role">Student</span>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn btn-outline-danger btn-sm">
+                Logout
+            </button>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="dashboard-nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+            <li>
+                <a href="#profile" class="nav-link active" data-tab="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="#marks" class="nav-link" data-tab="marks">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Marks</span>
+                </a>
+            </li>
+            <li>
+                <a href="#notices" class="nav-link" data-tab="notices">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Notices</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <main id="main" class="dashboard-main">
+        <!-- Profile Tab -->
+        <section id="profile-tab" class="tab-content active" role="tabpanel" aria-labelledby="profile">
+            <div class="content-header">
+                <h1>My Profile</h1>
+                <p>View your personal and academic information</p>
+            </div>
+            <div id="profile-container" class="profile-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+        
+        <!-- Marks Tab -->
+        <section id="marks-tab" class="tab-content" role="tabpanel" aria-labelledby="marks">
+            <div class="content-header">
+                <h1>My Marks</h1>
+                <p>View your academic performance across all semesters</p>
+            </div>
+            <div id="marks-container" class="marks-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+        
+        <!-- Notices Tab -->
+        <section id="notices-tab" class="tab-content" role="tabpanel" aria-labelledby="notices">
+            <div class="content-header">
+                <h1>Notices & Announcements</h1>
+                <p>Stay updated with the latest announcements</p>
+            </div>
+            <div id="notices-container" class="notices-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 Secure Student Portal</p>
+    </footer>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Confirm Dialog -->
+    <div id="confirm-dialog" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content modal-sm">
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-cancel" class="btn btn-secondary">Cancel</button>
+                <button id="confirm-ok" class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>

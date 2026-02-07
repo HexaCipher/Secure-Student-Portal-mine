@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Secure Student Portal - Login">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Security Headers via meta tags -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <title>Login | Secure Student Portal</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+    
+    <div class="login-container">
+        <!-- Left Panel - Branding -->
+        <div class="login-branding">
+            <div class="branding-content">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <h1>Secure Student Portal</h1>
+                </div>
+                <p class="tagline">Access your academic records securely</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>Secure Authentication</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📊</span>
+                        <span>View Your Marks</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📋</span>
+                        <span>Important Notices</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Panel - Login/Signup Form -->
+        <div class="login-form-panel" id="main">
+            <div class="form-container">
+                <!-- Login Form Header -->
+                <div class="form-header" id="login-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to continue to your portal</p>
+                </div>
+                
+                <!-- Signup Form Header (hidden by default) -->
+                <div class="form-header" id="signup-header" style="display: none;">
+                    <h2>Create Account</h2>
+                    <p>Register to access the student portal</p>
+                </div>
+                
+                <!-- Error Message Display -->
+                <div id="error-message" class="error-message" role="alert" style="display: none;"></div>
+                
+                <!-- Success Message Display -->
+                <div id="success-message" class="success-message" role="alert" style="display: none;"></div>
+                
+                <!-- Login Message (e.g., after session timeout) -->
+                <div id="login-message" class="info-message" style="display: none;"></div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="login-form" novalidate>
+                    <div id="login-section">
+                        <div class="form-group">
+                            <label for="email">
+                                <span class="label-text">Email Address</span>
+                                <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email"
+                                    placeholder="Enter your email"
+                                    autocomplete="email"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="email-hint"
+                                >
+                            </div>
+                            <small id="email-hint" class="form-hint">Use your registered email address</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">
+                                <span class="label-text">Password</span>
+                                <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper password-wrapper">
+                                <span class="input-icon">🔑</span>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                    aria-required="true"
+                                    minlength="8"
+                                >
+                                <button 
+                                    type="button" 
+                                    id="toggle-password" 
+                                    class="toggle-password"
+                                    aria-label="Show password"
+                                    onclick="Auth.togglePasswordVisibility()"
+                                >
+                                    👁️
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            id="login-btn" 
+                            class="btn btn-primary btn-full"
+                        >
+                            Sign In
+                        </button>
+                        
+                        <div class="form-switch">
+                            <p>Don't have an account? <a href="#" id="show-signup" onclick="Auth.showSignupForm(event)">Sign Up</a></p>
+                        </div>
+                    </div>
+                    
+                    <!-- OTP Section (hidden by default) -->
+                    <div id="otp-section" class="otp-section" style="display: none;">
+                        <div class="otp-header">
+                            <h3>Verify Your Identity</h3>
+                            <p>Enter the 6-digit code sent to your email</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="otp">Verification Code</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔢</span>
+                                <input 
+                                    type="text" 
+                                    id="otp" 
+                                    name="otp"
+                                    placeholder="Enter 6-digit code"
+                                    maxlength="6"
+                                    pattern="\d{6}"
+                                    inputmode="numeric"
+                                    autocomplete="one-time-code"
+                                >
+                            </div>
+                        </div>
+                        
+                        <button 
+                            type="button" 
+                            id="verify-otp-btn" 
+                            class="btn btn-primary btn-full"
+                            onclick="Auth.verifyOTP()"
+                        >
+                            Verify Code
+                        </button>
+                        
+                        <button 
+                            type="button" 
+                            class="btn btn-link"
+                            onclick="Auth.sendOTP(document.getElementById('email').value)"
+                        >
+                            Resend Code
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Signup Form (hidden by default) -->
+                <form id="signup-form" class="login-form" style="display: none;" novalidate>
+                    <div class="form-group">
+                        <label for="signup-name">
+                            <span class="label-text">Full Name</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input 
+                                type="text" 
+                                id="signup-name" 
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                                aria-required="true"
+                                minlength="2"
+                                maxlength="100"
+                            >
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">
+                            <span class="label-text">Email Address</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📧</span>
+                            <input 
+                                type="email" 
+                                id="signup-email" 
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required
+                                aria-required="true"
+                            >
+                        </div>
+                        <small class="form-hint">You'll use this to sign in</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">
+                            <span class="label-text">Password</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="input-wrapper password-wrapper">
+                            <span class="input-icon">🔑</span>
+                            <input 
+                                type="password" 
+                                id="signup-password" 
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required
+                                aria-required="true"
+                                minlength="8"
+                            >
+                            <button 
+                                type="button" 
+                                class="toggle-password"
+                                aria-label="Show password"
+                                onclick="Auth.togglePasswordVisibility('signup-password')"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                        <small class="form-hint">Min 8 chars, with uppercase, number & special char</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-confirm-password">
+                            <span class="label-text">Confirm Password</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="input-wrapper password-wrapper">
+                            <span class="input-icon">🔑</span>
+                            <input 
+                                type="password" 
+                                id="signup-confirm-password" 
+                                name="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                required
+                                aria-required="true"
+                                minlength="8"
+                            >
+                            <button 
+                                type="button" 
+                                class="toggle-password"
+                                aria-label="Show password"
+                                onclick="Auth.togglePasswordVisibility('signup-confirm-password')"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        id="signup-btn" 
+                        class="btn btn-primary btn-full"
+                    >
+                        Create Account
+                    </button>
+                    
+                    <div class="form-switch">
+                        <p>Already have an account? <a href="#" id="show-login" onclick="Auth.showLoginForm(event)">Sign In</a></p>
+                    </div>
+                </form>
+                
+                <div class="form-footer">
+                    <p class="security-note">
+                        <span class="lock-icon">🔒</span>
+                        Your connection is secure
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for login message
+            const message = sessionStorage.getItem('loginMessage');
+            if (message) {
+                const messageEl = document.getElementById('login-message');
+                if (messageEl) {
+                    messageEl.textContent = message;
+                    messageEl.style.display = 'block';
+                }
+                sessionStorage.removeItem('loginMessage');
+            }
+            
+            // Setup login form submission
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => Auth.handleLogin(e));
+            }
+            
+            // Setup signup form submission
+            const signupForm = document.getElementById('signup-form');
+            if (signupForm) {
+                signupForm.addEventListener('submit', (e) => Auth.handleSignup(e));
+            }
+            
+            // Check if already logged in
+            (async () => {
+                try {
+                    const supabaseClient = getSupabaseClient();
+                    if (supabaseClient) {
+                        const { data: { session } } = await supabaseClient.auth.getSession();
+                        if (session) {
+                            const role = sessionStorage.getItem('userRole');
+                            if (role === USER_ROLES.ADMIN) {
+                                window.location.href = 'admin-dashboard.html';
+                            } else if (role === USER_ROLES.STUDENT) {
+                                window.location.href = 'student-dashboard.html';
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.log('Auth check skipped');
+                }
+            })();
+        });
+    </script>
+</body>
+</html>
